@@ -1,0 +1,105 @@
+# scoria-cert .gitignore
+# started this at like 11pm and now it's 2am. classic.
+
+# --- compiled / build artifacts ---
+dist/
+build/
+out/
+*.pyc
+__pycache__/
+*.egg-info/
+*.egg
+.eggs/
+target/
+*.class
+*.o
+*.so
+*.dll
+*.dylib
+
+# node junk (why does this project even have a node component, past me is an idiot)
+node_modules/
+.npm/
+.yarn/
+*.lock
+# actually keep package-lock.json, Reza got mad last time
+!package-lock.json
+
+# --- ACARS / crypto / private keys ---
+# DO NOT commit these. I mean it. remember what happened in june
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+# certificates that aren't CA bundles
+*.cer
+acars_priv/
+acars_keys/
+signing_keys/
+dispatch_certs/
+private/
+secrets/
+
+# --- locally cached bulletin XML dumps ---
+# these get big fast, vaac brussels spits out a LOT
+bulletin_cache/
+xml_cache/
+*.vaac.xml
+*.bulletin.xml
+sigmet_dump/
+local_cache/
+cache/
+tmp_bulletins/
+# sigh, Fatima keeps committing these by accident
+*.xml.bak
+bulletins/local/
+
+# --- config with real credentials in it, DO NOT TOUCH ---
+config.local.yaml
+config.local.json
+config.local.toml
+.env
+.env.*
+!.env.example
+# TODO: move everything in config.prod.yaml to vault, CR-2291, "urgent" since march
+config.prod.yaml
+dispatch.secrets.yaml
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+nohup.out
+
+# --- IDE / OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# --- coverage / test artifacts ---
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+*.lcov
+report/
+
+# --- misc crap I keep forgetting about ---
+scratch/
+wip/
+todo.txt
+notes_personal.txt
+# не коммить это никогда
+dump.sql
+*.dump
